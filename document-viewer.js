@@ -11,6 +11,7 @@ const files = {
   "fiche-soiec.pdf": "SOIEC",
   "fiche-smes.pdf": "SMES",
   "fiche-equipement-epi.pdf": "EQUIPEMENT EPI",
+  "fiche-inventaire-epi.pdf": "INVENTAIRE",
   "fiche-lots-geld.pdf": "LOTS GELD",
   "fiche-ari-bi-bouteilles.pdf": "ARI BI BOUTEILLES",
   "fiche-rhinoevac.pdf": "RHINOEVAC",
