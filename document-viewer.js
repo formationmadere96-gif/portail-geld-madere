@@ -38,7 +38,13 @@ const files = {
   "Rideau-stop-fumees.mp4": "RIDEAU STOP FUMÉES"
 };
 const name = new URLSearchParams(location.search).get("f");
-const documentUrl = name === "fiche-parc-stationnement-couvert.pdf" ? name + "?v=psc-ac515e1019ef" : name;
+const documentVersions = {
+  "fiche-parc-stationnement-couvert.pdf": "psc-ac515e1019ef",
+  "fiche-equipement-epi.pdf": "epi-d934e8a14a0b",
+  "fiche-lots-geld.pdf": "lots-a47c29a48188",
+};
+const documentVersion = documentVersions[name];
+const documentUrl = documentVersion ? name + "?v=" + documentVersion : name;
 const progress = document.querySelector("#loading");
 const status = document.querySelector("#status");
 const viewer = document.querySelector("#viewer");
