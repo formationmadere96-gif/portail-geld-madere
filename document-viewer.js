@@ -41,6 +41,7 @@ const files = {
 };
 const name = new URLSearchParams(location.search).get("f");
 const documentVersions = {
+  "fiche-modifications-geld.pdf": "modifications-15d02518e0aa",
   "fiche-parc-stationnement-couvert.pdf": "psc-ac515e1019ef",
   "fiche-equipement-epi.pdf": "epi-d934e8a14a0b",
   "fiche-lots-geld.pdf": "lots-a47c29a48188",
