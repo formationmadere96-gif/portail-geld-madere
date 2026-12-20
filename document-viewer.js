@@ -33,6 +33,7 @@ const files = {
   "GUIDE-GELD.pdf": "GUIDE GELD",
   "GTO-Engagement-milieu-vicie.pdf": "GTO ENGAGEMENT EN MILIEU VICIÉ",
   "GTO-Sauvegarde-operationnelle.pdf": "GTO SAUVEGARDE OPÉRATIONNELLE",
+  "retex-salinieres.pdf": "FEU de PSC / SALINIERES / BORDEAUX",
   "RETEX-1.pdf": "RETEX 1",
   "RETEX-2.pdf": "RETEX 2",
   "Presentation-GELD.mp4": "PRESENTATION GELD",
