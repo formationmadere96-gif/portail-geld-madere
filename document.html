@@ -11,6 +11,19 @@ body { margin: 0; background: #fff; color: #101820; font: 16px system-ui, sans-s
 #viewer { max-width: 1000px; margin: 0 auto; }
 #viewer canvas, #viewer video { display: block; width: 100%; height: auto; }
 #status:not(:empty) { padding: 1rem; }
+
+body:has(#viewer video) { background: #000; color: #fff; }
+#viewer:has(video) { max-width: none; }
+#viewer video { height: 100vh; height: 100dvh; object-fit: contain; }
+body:has(#viewer video) #status:not(:empty) {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  margin: 0;
+  background: #101820;
+}
+body:has(#viewer video) #status a { color: inherit; }
 </style>
 </head>
 <body>
