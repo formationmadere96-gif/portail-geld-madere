@@ -1,4 +1,5 @@
 const files = {
+  "livret-geld.pdf": "LIVRET MEMO",
   "fiche-tasss.pdf": "TASSS",
   "fiche-systeme-feu.pdf": "SYSTÈME FEU",
   "fiche-phenomenes-thermiques.pdf": "PHÉNOMÈNES THERMIQUES",
@@ -79,6 +80,13 @@ async function displayPdf() {
     standardFontDataUrl: library + "standard_fonts/",
     isEvalSupported: false,
   }).promise;
+  if (name === "livret-geld.pdf") {
+    await displayLivret(pdf);
+    viewer.setAttribute("aria-busy", "false");
+    status.textContent = "";
+    progress.hidden = true;
+    return;
+  }
   for (let number = 1; number <= pdf.numPages; number++) {
     const page = await pdf.getPage(number);
     const naturalWidth = page.getViewport({scale: 1}).width;
@@ -100,6 +108,58 @@ async function displayPdf() {
   viewer.setAttribute("aria-busy", "false");
   status.textContent = "";
   progress.hidden = true;
+}
+
+async function displayLivret(pdf) {
+  const pageSlots = document.createDocumentFragment();
+  for (let number = 1; number <= pdf.numPages; number++) {
+    const page = await pdf.getPage(number);
+    const size = page.getViewport({scale: 1});
+    const slot = document.createElement("section");
+    slot.style.aspectRatio = `${size.width} / ${size.height}`;
+    slot.setAttribute("aria-label", `Page ${number} sur ${pdf.numPages}`);
+    pageSlots.append(slot);
+  }
+  viewer.replaceChildren(pageSlots);
+
+  const pending = new WeakSet();
+  async function renderPage(slot, number) {
+    if (slot.firstChild || pending.has(slot)) return;
+    pending.add(slot);
+    try {
+      const page = await pdf.getPage(number);
+      const naturalWidth = page.getViewport({scale: 1}).width;
+      const viewport = page.getViewport({scale: slot.clientWidth / naturalWidth});
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.ceil(viewport.width * ratio);
+      canvas.height = Math.ceil(viewport.height * ratio);
+      await page.render({
+        canvasContext: canvas.getContext("2d"),
+        viewport,
+        transform: [ratio, 0, 0, ratio, 0, 0],
+      }).promise;
+      slot.append(canvas);
+    } finally {
+      pending.delete(slot);
+    }
+  }
+
+  await renderPage(viewer.firstElementChild, 1);
+  const numbers = new Map(Array.from(viewer.children, (slot, index) => [slot, index + 1]));
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (isIntersecting) {
+        renderPage(target, numbers.get(target)).then(() => {
+          if (target.dataset.visible === "false") target.replaceChildren();
+        }).catch(showError);
+      } else {
+        target.replaceChildren();
+      }
+      target.dataset.visible = String(isIntersecting);
+    }
+  }, {rootMargin: "600px 0px"});
+  for (const slot of numbers.keys()) observer.observe(slot);
 }
 
 if (!Object.hasOwn(files, name)) {
