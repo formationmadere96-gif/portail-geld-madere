@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RHINOEVAC · Portail GELD</title>
+  <link rel="stylesheet" href="navigation-progress.css">
+  <style>
+    body { margin: 0; color: #101820; font: 16px system-ui, sans-serif; }
+    main { max-width: 1000px; margin: 0 auto; }
+    iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #101820; }
+    p { margin: 1rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="loading" class="navigation-progress" role="progressbar" aria-label="Chargement de la vidéo"></div>
+  <main>
+    <iframe id="player" title="RHINOEVAC" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <p><a href="https://www.youtube.com/watch?v=nEWdoDNqfEU&amp;t=14s">Ouvrir sur YouTube</a></p>
+  </main>
+  <script>
+    const player = document.querySelector("#player");
+    const loading = document.querySelector("#loading");
+    player.addEventListener("load", () => { loading.hidden = true; }, {once: true});
+    player.src = "https://www.youtube.com/embed/nEWdoDNqfEU?start=14&autoplay=1&mute=1&playsinline=1";
+  </script>
+</body>
+</html>
